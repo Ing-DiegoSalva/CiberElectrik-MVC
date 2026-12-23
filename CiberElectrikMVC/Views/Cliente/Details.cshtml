@@ -1,0 +1,68 @@
+@model Cliente
+@{
+    ViewData["Title"] = "Detalle de cliente";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-9">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-dark">
+                <h5 class="mb-0">Detalle de cliente</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Código</dt>
+                    <dd class="col-sm-8">@Model.CodCli</dd>
+
+                    <dt class="col-sm-4">Nombre completo</dt>
+                    <dd class="col-sm-8">@Model.NomCli @Model.ApePCli @Model.ApeMCli</dd>
+
+                    <dt class="col-sm-4">Tipo de documento</dt>
+                    <dd class="col-sm-8">@Model.TipoDocumento?.NomTipD</dd>
+
+                    <dt class="col-sm-4">Número de documento</dt>
+                    <dd class="col-sm-8">@Model.DocCli</dd>
+
+                    <dt class="col-sm-4">Fecha de nacimiento</dt>
+                    <dd class="col-sm-8">@Model.FecCli.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-sm-4">Nacionalidad</dt>
+                    <dd class="col-sm-8">@Model.NacCli</dd>
+
+                    <dt class="col-sm-4">Sexo</dt>
+                    <dd class="col-sm-8">@Model.Sexo?.NomSex</dd>
+
+                    <dt class="col-sm-4">Dirección</dt>
+                    <dd class="col-sm-8">@Model.DirCli</dd>
+
+                    <dt class="col-sm-4">Distrito</dt>
+                    <dd class="col-sm-8">@Model.Distrito?.NomDis</dd>
+
+                    <dt class="col-sm-4">Teléfono</dt>
+                    <dd class="col-sm-8">@Model.TelCli</dd>
+
+                    <dt class="col-sm-4">Celular</dt>
+                    <dd class="col-sm-8">@Model.CelCli</dd>
+
+                    <dt class="col-sm-4">Correo</dt>
+                    <dd class="col-sm-8">@Model.CorCli</dd>
+                    <dt class="col-sm-4">Estado</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.EstCli)
+                        {
+                            <span class="badge bg-success">Habilitado</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Deshabilitado</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-secondary">Volver</a>
+                <a asp-action="Edit" asp-route-id="@Model.CodCli" class="btn btn-primary">Editar</a>
+            </div>
+        </div>
+    </div>
+</div>

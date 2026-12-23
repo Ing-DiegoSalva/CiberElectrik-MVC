@@ -1,0 +1,9 @@
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.log
+*.zip
+*.rar
+appsettings.Development.json

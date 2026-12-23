@@ -1,0 +1,75 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model Producto
+@{
+    ViewData["Title"] = "Registrar producto";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Registrar producto</h5>
+            </div>
+            <form asp-action="Create">
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            <label asp-for="NomPro" class="form-label"></label>
+                            <input asp-for="NomPro" class="form-control" />
+                            <span asp-validation-for="NomPro" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label asp-for="DesPro" class="form-label"></label>
+                            <textarea asp-for="DesPro" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="DesPro" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="CodCat" class="form-label"></label>
+                            <select asp-for="CodCat" class="form-select" asp-items="@((SelectList)ViewData["CodCat"]!)">
+                                <option value="0">-- Seleccione --</option>
+                            </select>
+                            <span asp-validation-for="CodCat" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="CodMar" class="form-label"></label>
+                            <select asp-for="CodMar" class="form-select" asp-items="@((SelectList)ViewData["CodMar"]!)">
+                                <option value="0">-- Seleccione --</option>
+                            </select>
+                            <span asp-validation-for="CodMar" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="PrePro" class="form-label"></label>
+                            <input asp-for="PrePro" class="form-control" type="number" step="0.01" min="0.01" />
+                            <span asp-validation-for="PrePro" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="CanPro" class="form-label"></label>
+                            <input asp-for="CanPro" class="form-control" type="number" min="0" />
+                            <span asp-validation-for="CanPro" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="FecIng" class="form-label"></label>
+                            <input asp-for="FecIng" class="form-control" />
+                            <span asp-validation-for="FecIng" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check form-switch">
+                                <input asp-for="EstPro" class="form-check-input" />
+                                <label asp-for="EstPro" class="form-check-label"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

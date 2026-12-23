@@ -1,0 +1,56 @@
+@model Producto
+@{
+    ViewData["Title"] = "Detalle de producto";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-9">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-dark">
+                <h5 class="mb-0">Detalle de producto</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Código</dt>
+                    <dd class="col-sm-8">@Model.CodPro</dd>
+
+                    <dt class="col-sm-4">Nombre</dt>
+                    <dd class="col-sm-8">@Model.NomPro</dd>
+
+                    <dt class="col-sm-4">Descripción</dt>
+                    <dd class="col-sm-8">@Model.DesPro</dd>
+
+                    <dt class="col-sm-4">Categoría</dt>
+                    <dd class="col-sm-8">@Model.Categoria?.NomCat</dd>
+
+                    <dt class="col-sm-4">Marca</dt>
+                    <dd class="col-sm-8">@Model.Marca?.NomMar</dd>
+
+                    <dt class="col-sm-4">Precio</dt>
+                    <dd class="col-sm-8">S/ @Model.PrePro.ToString("N2")</dd>
+
+                    <dt class="col-sm-4">Cantidad</dt>
+                    <dd class="col-sm-8">@Model.CanPro</dd>
+
+                    <dt class="col-sm-4">Fecha de ingreso</dt>
+                    <dd class="col-sm-8">@Model.FecIng.ToString("dd/MM/yyyy")</dd>
+                    <dt class="col-sm-4">Estado</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.EstPro)
+                        {
+                            <span class="badge bg-success">Habilitado</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Deshabilitado</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-secondary">Volver</a>
+                <a asp-action="Edit" asp-route-id="@Model.CodPro" class="btn btn-primary">Editar</a>
+            </div>
+        </div>
+    </div>
+</div>

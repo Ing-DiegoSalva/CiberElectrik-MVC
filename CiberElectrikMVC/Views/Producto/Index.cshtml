@@ -1,0 +1,75 @@
+@model PaginatedList<Producto>
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Productos</h2>
+    <a asp-action="Create" class="btn btn-success">+ Nuevo registro</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        Listado de productos <span class="badge bg-light text-dark ms-2">@Model.TotalItems</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Marca</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Fecha de ingreso</th>
+                    <th>Estado</th>
+                    <th class="text-end" style="min-width: 290px;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="9" class="text-center text-muted py-4">No hay registros para mostrar.</td></tr>
+                }
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.CodPro</td>
+                        <td>@item.NomPro</td>
+                        <td>@item.Categoria?.NomCat</td>
+                        <td>@item.Marca?.NomMar</td>
+                        <td>S/ @item.PrePro.ToString("N2")</td>
+                        <td>@item.CanPro</td>
+                        <td>@item.FecIng.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            @if (item.EstPro)
+                            {
+                                <span class="badge bg-success">Habilitado</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Deshabilitado</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@item.CodPro" class="btn btn-sm btn-outline-info">Detalle</a>
+                            <a asp-action="Edit" asp-route-id="@item.CodPro" class="btn btn-sm btn-outline-primary">Editar</a>
+                            @if (item.EstPro)
+                            {
+                                <a asp-action="Delete" asp-route-id="@item.CodPro" class="btn btn-sm btn-outline-danger">Deshabilitar</a>
+                            }
+                            else
+                            {
+                                <a asp-action="Enable" asp-route-id="@item.CodPro" class="btn btn-sm btn-outline-success">Habilitar</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer bg-white">
+        <partial name="_Paginacion" model="Model" />
+    </div>
+</div>

@@ -1,0 +1,47 @@
+@model Cliente
+@{
+    ViewData["Title"] = "Deshabilitar cliente";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">Deshabilitar cliente</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">¿Está seguro de deshabilitar este cliente? Podrá habilitarlo nuevamente más adelante.</div>
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Código</dt>
+                    <dd class="col-sm-8">@Model.CodCli</dd>
+
+                    <dt class="col-sm-4">Nombre completo</dt>
+                    <dd class="col-sm-8">@Model.NomCli @Model.ApePCli @Model.ApeMCli</dd>
+
+                    <dt class="col-sm-4">Documento</dt>
+                    <dd class="col-sm-8">@Model.TipoDocumento?.NomTipD @Model.DocCli</dd>
+
+                    <dt class="col-sm-4">Distrito</dt>
+                    <dd class="col-sm-8">@Model.Distrito?.NomDis</dd>
+                    <dt class="col-sm-4">Estado</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.EstCli)
+                        {
+                            <span class="badge bg-success">Habilitado</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Deshabilitado</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+            <form asp-action="Delete" asp-route-id="@Model.CodCli" method="post">
+                <div class="card-footer bg-white d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-danger">Deshabilitar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,108 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model Cliente
+@{
+    ViewData["Title"] = "Editar cliente";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Editar cliente</h5>
+            </div>
+            <form asp-action="Edit">
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+                    <input type="hidden" asp-for="CodCli" />
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="NomCli" class="form-label"></label>
+                            <input asp-for="NomCli" class="form-control" />
+                            <span asp-validation-for="NomCli" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="ApePCli" class="form-label"></label>
+                            <input asp-for="ApePCli" class="form-control" />
+                            <span asp-validation-for="ApePCli" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="ApeMCli" class="form-label"></label>
+                            <input asp-for="ApeMCli" class="form-control" />
+                            <span asp-validation-for="ApeMCli" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="CodTipD" class="form-label"></label>
+                            <select asp-for="CodTipD" class="form-select" asp-items="@((SelectList)ViewData["CodTipD"]!)">
+                                <option value="0">-- Seleccione --</option>
+                            </select>
+                            <span asp-validation-for="CodTipD" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="DocCli" class="form-label"></label>
+                            <input asp-for="DocCli" class="form-control" />
+                            <span asp-validation-for="DocCli" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="FecCli" class="form-label"></label>
+                            <input asp-for="FecCli" class="form-control" />
+                            <span asp-validation-for="FecCli" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="NacCli" class="form-label"></label>
+                            <input asp-for="NacCli" class="form-control" />
+                            <span asp-validation-for="NacCli" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="CodSex" class="form-label"></label>
+                            <select asp-for="CodSex" class="form-select" asp-items="@((SelectList)ViewData["CodSex"]!)">
+                                <option value="0">-- Seleccione --</option>
+                            </select>
+                            <span asp-validation-for="CodSex" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="CodDis" class="form-label"></label>
+                            <select asp-for="CodDis" class="form-select" asp-items="@((SelectList)ViewData["CodDis"]!)">
+                                <option value="0">-- Seleccione --</option>
+                            </select>
+                            <span asp-validation-for="CodDis" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label asp-for="DirCli" class="form-label"></label>
+                            <input asp-for="DirCli" class="form-control" />
+                            <span asp-validation-for="DirCli" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="TelCli" class="form-label"></label>
+                            <input asp-for="TelCli" class="form-control" type="tel" maxlength="7" />
+                            <span asp-validation-for="TelCli" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="CelCli" class="form-label"></label>
+                            <input asp-for="CelCli" class="form-control" type="tel" maxlength="9" />
+                            <span asp-validation-for="CelCli" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="CorCli" class="form-label"></label>
+                            <input asp-for="CorCli" class="form-control" />
+                            <span asp-validation-for="CorCli" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check form-switch">
+                                <input asp-for="EstCli" class="form-check-input" />
+                                <label asp-for="EstCli" class="form-check-label"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

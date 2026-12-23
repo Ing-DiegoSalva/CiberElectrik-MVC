@@ -1,0 +1,131 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model Empleado
+@{
+    ViewData["Title"] = "Registrar empleado";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-xl-10">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Registrar empleado</h5>
+            </div>
+            <form asp-action="Create">
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="NomEmp" class="form-label"></label>
+                            <input asp-for="NomEmp" class="form-control" />
+                            <span asp-validation-for="NomEmp" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="ApePEmp" class="form-label"></label>
+                            <input asp-for="ApePEmp" class="form-control" />
+                            <span asp-validation-for="ApePEmp" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="ApeMEmp" class="form-label"></label>
+                            <input asp-for="ApeMEmp" class="form-control" />
+                            <span asp-validation-for="ApeMEmp" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="CodTipD" class="form-label"></label>
+                            <select asp-for="CodTipD" class="form-select" asp-items="@((SelectList)ViewData["CodTipD"]!)">
+                                <option value="0">-- Seleccione --</option>
+                            </select>
+                            <span asp-validation-for="CodTipD" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="DocEmp" class="form-label"></label>
+                            <input asp-for="DocEmp" class="form-control" />
+                            <span asp-validation-for="DocEmp" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="FecEmp" class="form-label"></label>
+                            <input asp-for="FecEmp" class="form-control" />
+                            <span asp-validation-for="FecEmp" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="NacEmp" class="form-label"></label>
+                            <input asp-for="NacEmp" class="form-control" />
+                            <span asp-validation-for="NacEmp" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="CodSex" class="form-label"></label>
+                            <select asp-for="CodSex" class="form-select" asp-items="@((SelectList)ViewData["CodSex"]!)">
+                                <option value="0">-- Seleccione --</option>
+                            </select>
+                            <span asp-validation-for="CodSex" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="CodEstC" class="form-label"></label>
+                            <select asp-for="CodEstC" class="form-select" asp-items="@((SelectList)ViewData["CodEstC"]!)">
+                                <option value="0">-- Seleccione --</option>
+                            </select>
+                            <span asp-validation-for="CodEstC" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-8 mb-3">
+                            <label asp-for="DirEmp" class="form-label"></label>
+                            <input asp-for="DirEmp" class="form-control" />
+                            <span asp-validation-for="DirEmp" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="CodDis" class="form-label"></label>
+                            <select asp-for="CodDis" class="form-select" asp-items="@((SelectList)ViewData["CodDis"]!)">
+                                <option value="0">-- Seleccione --</option>
+                            </select>
+                            <span asp-validation-for="CodDis" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="TelEmp" class="form-label"></label>
+                            <input asp-for="TelEmp" class="form-control" type="tel" />
+                            <span asp-validation-for="TelEmp" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="CelEmp" class="form-label"></label>
+                            <input asp-for="CelEmp" class="form-control" type="tel" />
+                            <span asp-validation-for="CelEmp" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="CorEmp" class="form-label"></label>
+                            <input asp-for="CorEmp" class="form-control" />
+                            <span asp-validation-for="CorEmp" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="CodRol" class="form-label"></label>
+                            <select asp-for="CodRol" class="form-select" asp-items="@((SelectList)ViewData["CodRol"]!)">
+                                <option value="0">-- Seleccione --</option>
+                            </select>
+                            <span asp-validation-for="CodRol" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="UsuEmp" class="form-label"></label>
+                            <input asp-for="UsuEmp" class="form-control" />
+                            <span asp-validation-for="UsuEmp" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="ClaEmp" class="form-label"></label>
+                            <input asp-for="ClaEmp" class="form-control" type="password" value="@Model.ClaEmp" />
+                            <span asp-validation-for="ClaEmp" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check form-switch">
+                                <input asp-for="EstEmp" class="form-check-input" />
+                                <label asp-for="EstEmp" class="form-check-label"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

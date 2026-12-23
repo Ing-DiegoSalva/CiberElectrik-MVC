@@ -1,0 +1,42 @@
+@model Sexo
+@{
+    ViewData["Title"] = "Habilitar sexo";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Habilitar sexo</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">¿Desea habilitar nuevamente este registro de sexo?</div>
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.CodSex)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(m => m.CodSex)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.NomSex)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(m => m.NomSex)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.EstSex)</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.EstSex)
+                        {
+                            <span class="badge bg-success">Habilitado</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Deshabilitado</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+            <form asp-action="Enable" asp-route-id="@Model.CodSex" method="post">
+                <div class="card-footer bg-white d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-success">Habilitar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

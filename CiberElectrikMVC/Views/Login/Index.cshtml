@@ -1,0 +1,43 @@
+@model LoginViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar sesión - CiberElectrik</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        body { min-height: 100vh; background: linear-gradient(135deg, #0d1b2a, #1b4965); }
+    </style>
+</head>
+<body class="d-flex align-items-center justify-content-center p-3">
+    <div class="card shadow-lg border-0 w-100" style="max-width: 400px;">
+        <div class="card-header bg-dark text-white text-center py-3">
+            <h4 class="mb-0">CiberElectrik</h4>
+            <small class="text-white-50">Acceso al sistema</small>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Index" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Usuario" class="form-label"></label>
+                    <input asp-for="Usuario" class="form-control" placeholder="Ingrese su usuario" autofocus />
+                    <span asp-validation-for="Usuario" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Clave" class="form-label"></label>
+                    <input asp-for="Clave" class="form-control" placeholder="Ingrese su contraseña" />
+                    <span asp-validation-for="Clave" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

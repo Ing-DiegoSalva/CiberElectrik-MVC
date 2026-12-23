@@ -1,0 +1,50 @@
+@model Empleado
+@{
+    ViewData["Title"] = "Habilitar empleado";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Habilitar empleado</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">¿Desea habilitar nuevamente este empleado?</div>
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Código</dt>
+                    <dd class="col-sm-8">@Model.CodEmp</dd>
+
+                    <dt class="col-sm-4">Nombre completo</dt>
+                    <dd class="col-sm-8">@Model.NomEmp @Model.ApePEmp @Model.ApeMEmp</dd>
+
+                    <dt class="col-sm-4">Documento</dt>
+                    <dd class="col-sm-8">@Model.TipoDocumento?.NomTipD @Model.DocEmp</dd>
+
+                    <dt class="col-sm-4">Rol</dt>
+                    <dd class="col-sm-8">@Model.Rol?.NomRol</dd>
+
+                    <dt class="col-sm-4">Usuario</dt>
+                    <dd class="col-sm-8">@Model.UsuEmp</dd>
+                    <dt class="col-sm-4">Estado</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.EstEmp)
+                        {
+                            <span class="badge bg-success">Habilitado</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Deshabilitado</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+            <form asp-action="Enable" asp-route-id="@Model.CodEmp" method="post">
+                <div class="card-footer bg-white d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-success">Habilitar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

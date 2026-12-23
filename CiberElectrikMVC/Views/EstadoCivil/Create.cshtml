@@ -1,0 +1,38 @@
+@model EstadoCivil
+@{
+    ViewData["Title"] = "Registrar estado civil";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Registrar estado civil</h5>
+            </div>
+            <form asp-action="Create">
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="NomEstC" class="form-label"></label>
+                        <input asp-for="NomEstC" class="form-control" placeholder="Ingrese el nombre" />
+                        <span asp-validation-for="NomEstC" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-check form-switch">
+                        <input asp-for="EstEstC" class="form-check-input" />
+                        <label asp-for="EstEstC" class="form-check-label"></label>
+                    </div>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,77 @@
+@model Empleado
+@{
+    ViewData["Title"] = "Detalle de empleado";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-9">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-dark">
+                <h5 class="mb-0">Detalle de empleado</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Código</dt>
+                    <dd class="col-sm-8">@Model.CodEmp</dd>
+
+                    <dt class="col-sm-4">Nombre completo</dt>
+                    <dd class="col-sm-8">@Model.NomEmp @Model.ApePEmp @Model.ApeMEmp</dd>
+
+                    <dt class="col-sm-4">Tipo de documento</dt>
+                    <dd class="col-sm-8">@Model.TipoDocumento?.NomTipD</dd>
+
+                    <dt class="col-sm-4">Número de documento</dt>
+                    <dd class="col-sm-8">@Model.DocEmp</dd>
+
+                    <dt class="col-sm-4">Fecha de nacimiento</dt>
+                    <dd class="col-sm-8">@Model.FecEmp.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-sm-4">Nacionalidad</dt>
+                    <dd class="col-sm-8">@Model.NacEmp</dd>
+
+                    <dt class="col-sm-4">Sexo</dt>
+                    <dd class="col-sm-8">@Model.Sexo?.NomSex</dd>
+
+                    <dt class="col-sm-4">Estado civil</dt>
+                    <dd class="col-sm-8">@Model.EstadoCivil?.NomEstC</dd>
+
+                    <dt class="col-sm-4">Dirección</dt>
+                    <dd class="col-sm-8">@Model.DirEmp</dd>
+
+                    <dt class="col-sm-4">Distrito</dt>
+                    <dd class="col-sm-8">@Model.Distrito?.NomDis</dd>
+
+                    <dt class="col-sm-4">Teléfono</dt>
+                    <dd class="col-sm-8">@Model.TelEmp</dd>
+
+                    <dt class="col-sm-4">Celular</dt>
+                    <dd class="col-sm-8">@Model.CelEmp</dd>
+
+                    <dt class="col-sm-4">Correo</dt>
+                    <dd class="col-sm-8">@Model.CorEmp</dd>
+
+                    <dt class="col-sm-4">Rol</dt>
+                    <dd class="col-sm-8">@Model.Rol?.NomRol</dd>
+
+                    <dt class="col-sm-4">Usuario</dt>
+                    <dd class="col-sm-8">@Model.UsuEmp</dd>
+                    <dt class="col-sm-4">Estado</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.EstEmp)
+                        {
+                            <span class="badge bg-success">Habilitado</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Deshabilitado</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-secondary">Volver</a>
+                <a asp-action="Edit" asp-route-id="@Model.CodEmp" class="btn btn-primary">Editar</a>
+            </div>
+        </div>
+    </div>
+</div>

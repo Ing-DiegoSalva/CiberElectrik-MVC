@@ -1,0 +1,42 @@
+@model Rol
+@{
+    ViewData["Title"] = "Deshabilitar rol";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">Deshabilitar rol</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">¿Está seguro de deshabilitar este registro de rol? Podrá habilitarlo nuevamente más adelante.</div>
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.CodRol)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(m => m.CodRol)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.NomRol)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(m => m.NomRol)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(m => m.EstRol)</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.EstRol)
+                        {
+                            <span class="badge bg-success">Habilitado</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Deshabilitado</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+            <form asp-action="Delete" asp-route-id="@Model.CodRol" method="post">
+                <div class="card-footer bg-white d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-danger">Deshabilitar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,73 @@
+@model PaginatedList<Empleado>
+@{
+    ViewData["Title"] = "Empleados";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Empleados</h2>
+    <a asp-action="Create" class="btn btn-success">+ Nuevo registro</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        Listado de empleados <span class="badge bg-light text-dark ms-2">@Model.TotalItems</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre completo</th>
+                    <th>Documento</th>
+                    <th>Rol</th>
+                    <th>Distrito</th>
+                    <th>Usuario</th>
+                    <th>Estado</th>
+                    <th class="text-end" style="min-width: 290px;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="8" class="text-center text-muted py-4">No hay registros para mostrar.</td></tr>
+                }
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.CodEmp</td>
+                        <td>@item.NomEmp @item.ApePEmp @item.ApeMEmp</td>
+                        <td>@item.TipoDocumento?.NomTipD @item.DocEmp</td>
+                        <td>@item.Rol?.NomRol</td>
+                        <td>@item.Distrito?.NomDis</td>
+                        <td>@item.UsuEmp</td>
+                        <td>
+                            @if (item.EstEmp)
+                            {
+                                <span class="badge bg-success">Habilitado</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Deshabilitado</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@item.CodEmp" class="btn btn-sm btn-outline-info">Detalle</a>
+                            <a asp-action="Edit" asp-route-id="@item.CodEmp" class="btn btn-sm btn-outline-primary">Editar</a>
+                            @if (item.EstEmp)
+                            {
+                                <a asp-action="Delete" asp-route-id="@item.CodEmp" class="btn btn-sm btn-outline-danger">Deshabilitar</a>
+                            }
+                            else
+                            {
+                                <a asp-action="Enable" asp-route-id="@item.CodEmp" class="btn btn-sm btn-outline-success">Habilitar</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer bg-white">
+        <partial name="_Paginacion" model="Model" />
+    </div>
+</div>

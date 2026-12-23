@@ -1,0 +1,73 @@
+@using Microsoft.AspNetCore.Http
+@{
+    ViewData["Title"] = "Menú principal";
+}
+
+<div class="hero mb-4">
+    <div>
+        <h2 class="hero-title">Bienvenido, @Context.Session.GetString("nombre")</h2>
+        <p class="hero-sub mb-0">Panel de administración de CiberElectrik. Seleccione un módulo para comenzar.</p>
+    </div>
+    <span class="hero-badge">@Context.Session.GetString("rol")</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="stat-card stat-blue">
+            <div class="stat-icon">📦</div>
+            <div><div class="stat-value">@ViewBag.TotalProductos</div><div class="stat-label">Productos habilitados</div></div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="stat-card stat-green">
+            <div class="stat-icon">🤝</div>
+            <div><div class="stat-value">@ViewBag.TotalClientes</div><div class="stat-label">Clientes habilitados</div></div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="stat-card stat-orange">
+            <div class="stat-icon">👔</div>
+            <div><div class="stat-value">@ViewBag.TotalEmpleados</div><div class="stat-label">Empleados habilitados</div></div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="stat-card stat-purple">
+            <div class="stat-icon">🗂️</div>
+            <div><div class="stat-value">@ViewBag.TotalCategorias</div><div class="stat-label">Categorías habilitadas</div></div>
+        </div>
+    </div>
+</div>
+
+<h5 class="section-title">Mantenimientos simples</h5>
+<div class="row g-3 mb-4">
+    @foreach (var m in MenuApp.Simples)
+    {
+        <div class="col-12 col-sm-6 col-xl-4 col-xxl-3">
+            <a asp-controller="@m.Controlador" asp-action="Index" class="module-card module-simple">
+                <span class="module-icon">@m.Icono</span>
+                <span class="module-info">
+                    <span class="module-title">@m.Titulo</span>
+                    <span class="module-desc">@m.Descripcion</span>
+                </span>
+                <span class="module-arrow">›</span>
+            </a>
+        </div>
+    }
+</div>
+
+<h5 class="section-title">Mantenimientos cruzados</h5>
+<div class="row g-3">
+    @foreach (var m in MenuApp.Cruzados)
+    {
+        <div class="col-12 col-md-6 col-xl-4">
+            <a asp-controller="@m.Controlador" asp-action="Index" class="module-card module-cross">
+                <span class="module-icon">@m.Icono</span>
+                <span class="module-info">
+                    <span class="module-title">@m.Titulo</span>
+                    <span class="module-desc">@m.Descripcion</span>
+                </span>
+                <span class="module-arrow">›</span>
+            </a>
+        </div>
+    }
+</div>

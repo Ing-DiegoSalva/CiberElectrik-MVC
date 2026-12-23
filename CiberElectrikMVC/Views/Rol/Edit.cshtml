@@ -1,0 +1,39 @@
+@model Rol
+@{
+    ViewData["Title"] = "Editar rol";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Editar rol</h5>
+            </div>
+            <form asp-action="Edit">
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+                    <input type="hidden" asp-for="CodRol" />
+
+                    <div class="mb-3">
+                        <label asp-for="NomRol" class="form-label"></label>
+                        <input asp-for="NomRol" class="form-control" placeholder="Ingrese el nombre" />
+                        <span asp-validation-for="NomRol" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-check form-switch">
+                        <input asp-for="EstRol" class="form-check-input" />
+                        <label asp-for="EstRol" class="form-check-label"></label>
+                    </div>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
